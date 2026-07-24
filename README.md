@@ -664,8 +664,12 @@ contacts remote Cloudflare resources. Run `pnpm db:reset` to recreate it from
 the migration and seed.
 
 Admin authentication is bypassed only when `NODE_ENV=development`. Production
-requests to `/admin/**` and `/api/admin/**` return `403` until server-side
-Cloudflare Access JWT verification is implemented.
+requests to `/admin/**` and `/api/admin/**` require a valid Cloudflare Access
+JWT whose signature, issuer, and audience are verified by the Worker. Until an
+Access application supplies the `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` Worker
+bindings, these routes fail closed with `403`. Administrator email allowlists
+live only in Cloudflare Access and must never be committed to the repository or
+included in public photographer profiles.
 
 ### Project commands
 
@@ -693,6 +697,7 @@ America. The initial migration and idempotent AirVenture seed are applied.
 
 The apex hostname is the canonical production host, and HTTP requests receive a
 permanent redirect to HTTPS. No `www` hostname or email records are configured.
-Admin routes deliberately return `403` in production; Cloudflare Access
-policies and server-side Access JWT validation remain the next security
-checkpoint before any administrator is allowed through.
+Admin routes deliberately return `403` unless Cloudflare Access supplies a
+valid application JWT. The Access application and exact-email allowlist remain
+to be configured with credentials that have `Access: Apps and Policies Write`;
+the deployment OAuth token does not have that permission.

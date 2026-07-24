@@ -1,6 +1,10 @@
-import { isLocalAdminBypassAllowed } from '../utils/admin-auth'
+import {
+  getAccessConfiguration,
+  isLocalAdminBypassAllowed,
+  verifyAccessJwt
+} from '../utils/admin-auth'
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const path = getRequestURL(event).pathname
   const isAdminPath = path === '/admin'
     || path.startsWith('/admin/')
@@ -11,9 +15,19 @@ export default defineEventHandler((event) => {
     return
   }
 
-  throw createError({
-    statusCode: 403,
-    statusMessage: 'Admin access unavailable',
-    message: 'Cloudflare Access JWT validation must be configured before production admin access is enabled.'
-  })
+  try {
+    const token = getHeader(event, 'cf-access-jwt-assertion')
+
+    if (!token) {
+      throw new Error('Cloudflare Access token is unavailable.')
+    }
+
+    event.context.admin = await verifyAccessJwt(token, getAccessConfiguration(event))
+  } catch {
+    throw createError({
+      statusCode: 403,
+      statusMessage: 'Admin access denied',
+      message: 'A valid Cloudflare Access session is required.'
+    })
+  }
 })
