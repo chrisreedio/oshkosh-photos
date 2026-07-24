@@ -607,8 +607,8 @@ The MVP is done when:
 - Which identity provider/email addresses should Cloudflare Access allow?
 - Is preserving RAW files in private R2 part of this project or a separate backup
   project?
-- The production domain is `oshkosh.photos`; custom DNS and routes are attached
-  only during the production-deployment checkpoint.
+- The production domain is `oshkosh.photos`; its apex custom domain is attached
+  to the Cloudflare Worker.
 
 The proposed defaults let development proceed before every answer is known:
 private GPS, no original download, chronological order, Lightroom keywords
@@ -630,11 +630,10 @@ and exact-email Cloudflare Access for two administrators.
 
 ## Checkpoint 1: local foundation
 
-The first checkpoint is implemented as a local-only Nuxt 4 application. It uses
-the reusable shell and accessibility patterns from the official Nuxt UI
-dashboard template, Drizzle for the catalog schema, and Wrangler's local D1/R2
-emulation. No remote Cloudflare resources, routes, domains, or production
-deployment are created in this phase.
+The first checkpoint was implemented and verified locally before being promoted
+to Cloudflare. It uses the reusable shell and accessibility patterns from the
+official Nuxt UI dashboard template, Drizzle for the catalog schema, and
+Wrangler's local D1/R2 emulation.
 
 ### Prerequisites
 
@@ -685,8 +684,15 @@ Cloudflare Access JWT verification is implemented.
 | `pnpm cf:typegen` | Generate binding types from `wrangler.jsonc` |
 | `pnpm deploy:dry-run` | Validate the Worker bundle without deployment |
 
-Cloudflare D1/R2 resource creation, real resource identifiers, the
-`oshkosh.photos` domain route,
-Access policy configuration, and deployment belong to the production-deployment
-checkpoint. The placeholder identifiers in `wrangler.jsonc` are deliberately
-local-only.
+### Production foundation
+
+The foundation is deployed at `https://oshkosh.photos` on the `Reed Tech`
+Cloudflare account. The Worker uses the production `oshkosh-gallery-db` D1
+database and private `oshkosh-gallery-photos` R2 bucket in Eastern North
+America. The initial migration and idempotent AirVenture seed are applied.
+
+The apex hostname is the canonical production host, and HTTP requests receive a
+permanent redirect to HTTPS. No `www` hostname or email records are configured.
+Admin routes deliberately return `403` in production; Cloudflare Access
+policies and server-side Access JWT validation remain the next security
+checkpoint before any administrator is allowed through.
