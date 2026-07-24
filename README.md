@@ -698,6 +698,7 @@ America. The initial migration and idempotent AirVenture seed are applied.
 The apex hostname is the canonical production host, and HTTP requests receive a
 permanent redirect to HTTPS. No `www` hostname or email records are configured.
 Admin routes deliberately return `403` unless Cloudflare Access supplies a
-valid application JWT. The Access application and exact-email allowlist remain
-to be configured with credentials that have `Access: Apps and Policies Write`;
-the deployment OAuth token does not have that permission.
+valid application JWT. The `Oshkosh Gallery Admin` Access application protects
+both `/admin/**` and `/api/admin/**` with an exact-email allowlist. Those private
+identifiers exist only in Cloudflare Access, while the Worker stores only the
+non-sensitive team domain and application audience needed for JWT validation.

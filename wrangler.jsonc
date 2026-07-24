@@ -5,6 +5,10 @@
   "main": ".output/server/index.mjs",
   "compatibility_date": "2026-07-24",
   "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://reedtech.cloudflareaccess.com",
+    "ACCESS_AUD": "9d9fe1b07a358e0e56a2883703a67a2c8845cf2e98c2968a462ff71d98b51495"
+  },
   "assets": {
     "directory": ".output/public",
     "binding": "ASSETS"

@@ -26,7 +26,7 @@ const sections = [
     <template #body>
       <div>
         <p class="text-sm font-medium text-primary">
-          Local development
+          Private workspace
         </p>
         <h1 class="mt-2 text-3xl font-semibold tracking-tight text-highlighted">
           Gallery administration
@@ -54,10 +54,10 @@ const sections = [
 
       <UAlert
         icon="i-lucide-shield-check"
-        color="warning"
+        color="success"
         variant="subtle"
-        title="Development-only access"
-        description="This admin shell is bypassed locally. Production requests fail closed until Cloudflare Access JWT validation is implemented."
+        title="Protected by Cloudflare Access"
+        description="Production access requires an approved identity, and every admin request is independently verified by the application."
       />
     </template>
   </UDashboardPanel>
