@@ -18,7 +18,25 @@ body {
 
 .aviation-grid {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--ui-border) 45%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--ui-border) 45%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(
+      circle at 88% 12%,
+      transparent 0 8rem,
+      color-mix(in srgb, var(--ui-primary) 8%, transparent) 8.05rem 8.1rem,
+      transparent 8.15rem 14rem,
+      color-mix(in srgb, var(--ui-primary) 5%, transparent) 14.05rem 14.1rem,
+      transparent 14.15rem
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ui-primary) 6%, transparent),
+      transparent 48%
+    );
+  background-color: color-mix(in srgb, var(--ui-bg) 97%, var(--ui-primary));
+}
+
+.album-flight-path {
+  background-image:
+    radial-gradient(circle at 12% 78%, color-mix(in srgb, var(--ui-primary) 55%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 16%, color-mix(in srgb, white 45%, transparent) 0 1px, transparent 2px);
+  background-size: 100% 100%;
 }
