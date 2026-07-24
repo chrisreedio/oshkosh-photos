@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  --ui-primary: var(--ui-color-sky-600);
+  --ui-radius: 0.5rem;
+}
+
+.dark {
+  --ui-primary: var(--ui-color-sky-400);
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% -20%, color-mix(in srgb, var(--ui-primary) 10%, transparent), transparent 38%),
+    var(--ui-bg);
+}
+
+.aviation-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ui-border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ui-border) 45%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

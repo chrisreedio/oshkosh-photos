@@ -1,0 +1,10 @@
+PRAGMA foreign_keys = OFF;
+DROP TABLE IF EXISTS `photo_tags`;
+DROP TABLE IF EXISTS `tag_aliases`;
+DROP TABLE IF EXISTS `tags`;
+DROP TABLE IF EXISTS `photos`;
+DROP TABLE IF EXISTS `photographers`;
+DROP TABLE IF EXISTS `upload_batches`;
+DROP TABLE IF EXISTS `albums`;
+DROP TABLE IF EXISTS `d1_migrations`;
+PRAGMA foreign_keys = ON;

@@ -1,0 +1,52 @@
+{
+  "name": "oshkosh-gallery",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "engines": {
+    "node": ">=22",
+    "pnpm": "11.13.1"
+  },
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "wrangler dev",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:seed": "wrangler d1 execute DB --local --file server/database/seed.sql",
+    "db:reset": "wrangler d1 execute DB --local --file server/database/reset.sql && pnpm db:migrate && pnpm db:seed",
+    "cf:typegen": "wrangler types",
+    "deploy:dry-run": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.117",
+    "@nuxt/ui": "^4.10.0",
+    "@vueuse/nuxt": "^14.3.0",
+    "drizzle-orm": "^0.44.7",
+    "nuxt": "^4.4.8",
+    "tailwindcss": "^4.3.2",
+    "vue": "^3.5.40",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260724.1",
+    "@nuxt/eslint": "^1.16.0",
+    "@nuxt/test-utils": "^3.21.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.1.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^10.7.0",
+    "nitro-cloudflare-dev": "^0.2.2",
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.3.7",
+    "wrangler": "^4.26.0"
+  }
+}

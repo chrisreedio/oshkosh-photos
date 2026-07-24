@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.nuxt
+.output
+.pnpm-store
+.wrangler
+node_modules
+playwright-report
+test-results
+coverage
+*.log

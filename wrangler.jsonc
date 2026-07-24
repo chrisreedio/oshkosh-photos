@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oshkosh-gallery",
+  "account_id": "1745549886083722f6f3b41899789495",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-07-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "oshkosh.photos",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oshkosh-gallery-db",
+      "database_id": "f5ccb538-44a7-4abc-aaa6-ff34d45c1322",
+      "migrations_dir": "server/database/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "oshkosh-gallery-photos"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

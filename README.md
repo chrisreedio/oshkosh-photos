@@ -215,6 +215,7 @@ The initial relational model:
 
 ```text
 albums 1 ──────< photos >────── 1 upload_batches
+  |                ├──────────── 1 photographers
   |                |
   |                v
   |           photo_tags >───── 1 tags
@@ -241,6 +242,7 @@ albums 1 ──────< photos >────── 1 upload_batches
 - `id`
 - `album_id`
 - `upload_batch_id`
+- `photographer_id` (nullable; public credit, separate from the uploading admin)
 - `slug` (unique within album)
 - `object_key`
 - `original_filename`
@@ -257,6 +259,21 @@ albums 1 ──────< photos >────── 1 upload_batches
 - `sort_order`, `featured`
 - `published_at`
 - timestamps
+
+### `photographers`
+
+- `id`
+- `slug` (unique)
+- `display_name`
+- `bio`, `website_url`
+- timestamps
+
+Photographer profiles are deliberately separate from administrator identities.
+Cloudflare Access identifies who uploaded or edited a batch through
+`upload_batches.created_by`; `photos.photographer_id` identifies who made the
+photograph and supports public author/photographer filters. One administrator
+may upload for another photographer, and an administrator may also be a
+photographer.
 
 ### `tags`
 
@@ -296,6 +313,7 @@ Indexes should cover:
 - `(album_id, status, captured_local_date, captured_at)`
 - `(album_id, status, sort_order)`
 - `photos(checksum)`
+- `(photographer_id, status, captured_at)`
 - `photo_tags(tag_id, photo_id)`
 - `tags(slug)`
 
@@ -314,6 +332,7 @@ Proposed routes:
 /albums/:albumSlug/day/:yyyy-mm-dd     Photos captured that local day
 /albums/:albumSlug/tags/:tagSlug       Photos with a tag in this album
 /tags/:tagSlug                         Tag across all published albums
+/photographers/:photographerSlug       Photographer profile and published work
 /photos/:photoId/:photoSlug            Stable, shareable photo page
 
 /admin                                 Admin dashboard
@@ -367,12 +386,13 @@ choosing the final variant count.
 Cloudflare Access is the MVP authentication system. Configure Access
 applications for both:
 
-- `gallery.example.com/admin/*`
-- `gallery.example.com/api/admin/*`
+- `oshkosh.photos/admin/*`
+- `oshkosh.photos/api/admin/*`
 
-Allow only Ben's and the owner's exact email addresses through a one-time PIN or
-an existing identity provider. Protecting the API matters: Nuxt route middleware
-only improves navigation and is not a security boundary.
+Allow only the exact email addresses of each approved administrator through a
+one-time PIN or an existing identity provider. The allowlist may contain
+multiple uploaders. Protecting the API matters: Nuxt route middleware only
+improves navigation and is not a security boundary.
 
 The server should additionally validate the Access JWT and derive `created_by`
 and audit fields from its verified email claim. Never accept the uploader's
@@ -587,7 +607,8 @@ The MVP is done when:
 - Which identity provider/email addresses should Cloudflare Access allow?
 - Is preserving RAW files in private R2 part of this project or a separate backup
   project?
-- What domain and visible gallery name should be used?
+- The production domain is `oshkosh.photos`; custom DNS and routes are attached
+  only during the production-deployment checkpoint.
 
 The proposed defaults let development proceed before every answer is known:
 private GPS, no original download, chronological order, Lightroom keywords
@@ -606,3 +627,66 @@ and exact-email Cloudflare Access for two administrators.
 - [Cloudflare Images](https://developers.cloudflare.com/images/)
 - [Cloudflare Images binding](https://developers.cloudflare.com/images/optimization/binding/)
 - [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/)
+
+## Checkpoint 1: local foundation
+
+The first checkpoint is implemented as a local-only Nuxt 4 application. It uses
+the reusable shell and accessibility patterns from the official Nuxt UI
+dashboard template, Drizzle for the catalog schema, and Wrangler's local D1/R2
+emulation. No remote Cloudflare resources, routes, domains, or production
+deployment are created in this phase.
+
+### Prerequisites
+
+- Node.js 24 (the repository includes `.nvmrc`; Node 22 or newer is supported)
+- Corepack, enabled with `corepack enable`
+- pnpm 11.13.1, selected with `corepack prepare pnpm@11.13.1 --activate`
+- A Chromium browser for the Playwright smoke tests
+
+### First run
+
+```bash
+nvm use
+corepack enable
+pnpm install
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
+```
+
+The application runs at `http://localhost:3000`. The seed is idempotent and
+contains the published **EAA AirVenture Oshkosh 2026** album and the F-4U
+Corsair, Aerobatics, and F-16 tags. It intentionally creates no photo records.
+
+Wrangler stores the emulated D1 database and R2 bucket under `.wrangler/`.
+`nitro-cloudflare-dev` makes the `DB` and `PHOTOS` bindings available during a
+normal `pnpm dev` session. This state is local, ignored by Git, and never
+contacts remote Cloudflare resources. Run `pnpm db:reset` to recreate it from
+the migration and seed.
+
+Admin authentication is bypassed only when `NODE_ENV=development`. Production
+requests to `/admin/**` and `/api/admin/**` return `403` until server-side
+Cloudflare Access JWT verification is implemented.
+
+### Project commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start Nuxt with locally emulated Cloudflare bindings |
+| `pnpm build` | Build SSR output for a Cloudflare Worker |
+| `pnpm preview` | Preview the built Worker with Wrangler |
+| `pnpm lint` / `pnpm lint:fix` | Check or fix source style |
+| `pnpm typecheck` | Run Nuxt and Vue TypeScript checks |
+| `pnpm test` | Run Vitest unit tests |
+| `pnpm test:e2e` | Run Playwright desktop and mobile smoke tests |
+| `pnpm db:migrate` | Apply pending D1 migrations locally |
+| `pnpm db:seed` | Idempotently seed the local catalog |
+| `pnpm db:reset` | Drop and recreate all local catalog tables |
+| `pnpm cf:typegen` | Generate binding types from `wrangler.jsonc` |
+| `pnpm deploy:dry-run` | Validate the Worker bundle without deployment |
+
+Cloudflare D1/R2 resource creation, real resource identifiers, the
+`oshkosh.photos` domain route,
+Access policy configuration, and deployment belong to the production-deployment
+checkpoint. The placeholder identifiers in `wrangler.jsonc` are deliberately
+local-only.
