@@ -15,44 +15,23 @@ useSeoMeta({
 
 <template>
   <div>
-    <section class="aviation-grid relative overflow-hidden border-b border-default">
+    <section class="relative overflow-hidden border-b border-white/10 bg-slate-950">
+      <img
+        src="/images/airshow-hero.jpg"
+        alt=""
+        width="1800"
+        height="1013"
+        fetchpriority="high"
+        decoding="async"
+        class="absolute inset-0 size-full object-cover object-[58%_56%]"
+      >
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
       >
-        <div class="absolute inset-y-0 right-0 w-2/3 bg-gradient-to-l from-sky-500/8 via-sky-500/3 to-transparent" />
-        <div class="absolute -right-24 top-1/2 hidden size-[38rem] -translate-y-1/2 rounded-full border border-primary/10 lg:block" />
-        <div class="absolute right-12 top-1/2 hidden size-[27rem] -translate-y-1/2 rounded-full border border-dashed border-primary/15 lg:block" />
-        <div class="absolute right-[19%] -top-20 hidden h-[135%] w-px rotate-18 bg-gradient-to-b from-transparent via-primary/15 to-transparent lg:block" />
-
-        <div class="absolute right-[7%] top-1/2 hidden w-80 -translate-y-1/2 lg:block xl:right-[11%]">
-          <div class="mb-2 flex items-center justify-between text-[0.65rem] font-medium tracking-[0.22em] text-primary/55 uppercase">
-            <span>KOSH</span>
-            <span>43°59′ N · 88°33′ W</span>
-          </div>
-          <div class="relative flex h-48 items-center justify-center border-y border-primary/10">
-            <span class="absolute left-2 top-3 text-[8rem] leading-none font-bold tracking-[-0.08em] text-primary/5">
-              26
-            </span>
-            <UIcon
-              name="i-lucide-plane-takeoff"
-              class="relative size-30 text-primary/16"
-            />
-            <span class="absolute bottom-3 right-2 text-[0.65rem] font-medium tracking-[0.24em] text-primary/45 uppercase">
-              AirVenture
-            </span>
-          </div>
-          <div class="mt-2 flex items-center gap-3">
-            <span class="size-1.5 rounded-full bg-primary/55" />
-            <span class="h-px flex-1 bg-gradient-to-r from-primary/35 to-transparent" />
-            <span class="text-[0.6rem] tracking-[0.2em] text-primary/45 uppercase">Oshkosh, WI</span>
-          </div>
-        </div>
-
-        <UIcon
-          name="i-lucide-plane-takeoff"
-          class="absolute right-5 top-10 size-24 text-primary/8 lg:hidden"
-        />
+        <div class="absolute inset-0 bg-slate-950/60 sm:bg-slate-950/35" />
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,6,23,0.95)_0%,rgba(2,6,23,0.82)_38%,rgba(2,6,23,0.3)_72%,rgba(2,6,23,0.4)_100%)]" />
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/55 to-transparent" />
       </div>
 
       <UContainer class="relative py-20 sm:py-24">
@@ -61,11 +40,12 @@ useSeoMeta({
           icon="i-lucide-plane"
           color="primary"
           variant="subtle"
+          class="border-white/15 bg-white/10 text-sky-100"
         />
-        <h1 class="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-highlighted sm:text-6xl">
+        <h1 class="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-6xl">
           Stories from the sky,<br class="hidden sm:block"> captured in Oshkosh.
         </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
           A growing collection of aviation photography, beginning with EAA AirVenture Oshkosh 2026.
         </p>
       </UContainer>

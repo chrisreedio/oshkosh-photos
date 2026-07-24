@@ -702,3 +702,11 @@ valid application JWT. The `Oshkosh Gallery Admin` Access application protects
 both `/admin/**` and `/api/admin/**` with an exact-email allowlist. Those private
 identifiers exist only in Cloudflare Access, while the Worker stores only the
 non-sensitive team domain and application audience needed for JWT validation.
+
+### Image credits
+
+- Homepage hero: “Dynamic Airshow with Airplanes on Grass Field” by
+  [Septimiu Lupea](https://www.pexels.com/photo/dynamic-airshow-with-airplanes-on-grass-field-33806955/)
+  via Pexels, used under the [Pexels license](https://www.pexels.com/license/).
+  It is atmospheric stock photography and is not represented as an Oshkosh or
+  AirVenture photograph.
